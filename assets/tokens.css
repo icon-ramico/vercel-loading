@@ -1,0 +1,19 @@
+/* Contacts App — design tokens (from web-checked research; see research.md) */
+:root{
+  --color-primary:#0B57D0; --color-primary-hover:#0842A0; --color-on-primary:#FFFFFF; --color-accent:#008575;
+  --color-bg:#FFFFFF; --color-surface:#F2F2F7; --color-border:#E2E6EC;
+  --color-text:#1F1F1F; --color-text-muted:#5F6368;
+  --color-danger:#E9152D; --color-success:#008932; --color-favorite:#A16A00;
+  --avatar-1:#E9152D; --avatar-2:#C55300; --avatar-3:#A16A00; --avatar-4:#008932; --avatar-5:#008575;
+  --avatar-6:#008198; --avatar-7:#1E6EF4; --avatar-8:#564ADE; --avatar-9:#B02FC2; --avatar-10:#956D51;
+  --font-latin:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --font-arabic:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;
+  --font-size-xs:12px; --font-size-sm:14px; --font-size-md:16px; --font-size-lg:20px; --font-size-xl:24px;
+  --line-height:1.5; --weight-regular:400; --weight-medium:500; --weight-bold:600;
+  --radius:12px; --radius-sm:6px; --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px;
+  --avatar-sm:32px; --avatar-md:40px; --avatar-lg:96px; --row-height:56px;
+  --shadow:0 1px 3px rgba(0,0,0,.08);
+}
+:lang(ar){--line-height:1.7}
+[data-theme="dark"]{--color-primary:#5CB8FF;--color-primary-hover:#8ACCFF;--color-on-primary:#062E6F;
+  --color-bg:#1C1C1E;--color-surface:#2C2C2E;--color-border:#3A3A3C;--color-text:#E3E3E3;--color-text-muted:#AEAEB2}

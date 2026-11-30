@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contacts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}body{margin:0;line-height:var(--line-height);font-family:var(--font-latin);background:var(--color-bg);color:var(--color-text)}
+html[lang=ar] body{font-family:var(--font-arabic)}
+header{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-6);background:var(--color-surface);border-bottom:1px solid var(--color-border)}
+header h1{font-size:20px;margin:0;flex:0 0 auto}
+.search{flex:1;padding:10px 14px;border:1px solid var(--color-border);border-radius:var(--radius);background:var(--color-bg);color:inherit;font:inherit}
+.btn{padding:10px 16px;border:0;border-radius:var(--radius);background:var(--color-primary);color:var(--color-on-primary);font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--color-primary-hover)}.btn.ghost{background:transparent;color:var(--color-text);border:1px solid var(--color-border)}
+.layout{display:grid;grid-template-columns:220px 1fr 380px;min-height:calc(100vh - 69px)}
+aside,.list,.detail{padding:var(--space-4)}aside{border-inline-end:1px solid var(--color-border)}
+aside a{display:flex;justify-content:space-between;padding:8px 12px;border-radius:8px;color:inherit;text-decoration:none}
+aside a.active,aside a:hover{background:var(--color-surface)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-inline-end:8px}
+.row{display:flex;align-items:center;gap:var(--space-3);padding:10px 12px;border-radius:8px;cursor:pointer}
+.row:hover,.row.sel{background:var(--color-surface);box-shadow:var(--shadow)}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600}
+.muted{color:var(--color-text-muted);font-size:13px}.letter{font-size:12px;color:var(--color-text-muted);margin:12px 12px 4px;font-weight:600}
+.detail{border-inline-start:1px solid var(--color-border);background:var(--color-surface)}
+.card-head{text-align:center;padding:var(--space-6) 0}.card-head .avatar{width:80px;height:80px;font-size:28px;margin:0 auto 12px}
+.field{padding:12px 0;border-top:1px solid var(--color-border)}.field label{display:block;font-size:12px;color:var(--color-text-muted)}
+.star{color:var(--color-favorite)}
+dialog{border:0;border-radius:14px;padding:var(--space-6);width:min(520px,92vw);background:var(--color-surface);color:var(--color-text)}
+dialog input,dialog select,dialog textarea{width:100%;padding:9px 12px;border:1px solid var(--color-border);border-radius:8px;font:inherit;background:var(--color-bg);color:inherit;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}.multi{display:grid;grid-template-columns:110px 1fr;gap:8px;margin-top:8px}
+.req::after{content:" *";color:var(--color-danger)}
+</style>
+</head>
+<body>
+<header>
+  <h1 data-i18n="title">Contacts</h1>
+  <input class="search" data-i18n-ph="search" placeholder="Search by name, phone, email, company">
+  <button class="btn ghost" id="lang">العربية</button>
+  <button class="btn ghost" id="theme">◐</button>
+  <button class="btn" onclick="dlg.showModal()" data-i18n="new">+ New contact</button>
+</header>
+<div class="layout">
+  <aside>
+    <a class="active" href="#"><span data-i18n="all">All contacts</span><span class="muted">128</span></a>
+    <a href="#"><span><span class="star">★</span> <span data-i18n="fav">Favorites</span></span><span class="muted">12</span></a>
+    <div class="letter" data-i18n="groups">GROUPS</div>
+    <a href="#"><span><span class="dot" style="background:var(--avatar-4)"></span><span data-i18n="work">Work</span></span><span class="muted">40</span></a>
+    <a href="#"><span><span class="dot" style="background:var(--avatar-3)"></span><span data-i18n="family">Family</span></span><span class="muted">18</span></a>
+    <a href="#"><span><span class="dot" style="background:var(--avatar-5)"></span><span data-i18n="friends">Friends</span></span><span class="muted">25</span></a>
+  </aside>
+  <section class="list">
+    <div class="letter">A</div>
+    <div class="row sel"><div class="avatar" style="background:var(--avatar-1)">AK</div><div><div>Ahmad Khalil <span class="star">★</span></div><div class="muted">Icon · Backend Developer</div></div></div>
+    <div class="row"><div class="avatar" style="background:var(--avatar-2)">AS</div><div><div>Aya Saleh</div><div class="muted">+962 79 000 0000</div></div></div>
+    <div class="letter">L</div>
+    <div class="row"><div class="avatar" style="background:var(--avatar-3)">LM</div><div><div>Lina Mansour</div><div class="muted">lina@example.com</div></div></div>
+    <div class="letter">S</div>
+    <div class="row"><div class="avatar" style="background:var(--avatar-4)">SH</div><div><div>Sami Haddad</div><div class="muted">Design Studio</div></div></div>
+  </section>
+  <section class="detail">
+    <div class="card-head"><div class="avatar" style="background:var(--avatar-1)">AK</div><h2 style="margin:0">Ahmad Khalil</h2><div class="muted">Backend Developer · Icon</div></div>
+    <div class="field"><label data-i18n="mobile">Mobile</label>+962 79 123 4567</div>
+    <div class="field"><label data-i18n="workEmail">Work email</label>ahmad@icon.example</div>
+    <div class="field"><label data-i18n="address">Address</label>Amman, Jordan</div>
+    <div class="field"><label data-i18n="groupsL">Groups</label><span class="dot" style="background:var(--avatar-4)"></span>Work</div>
+    <div class="field"><label data-i18n="notes">Notes</label>Met at the tech meetup.</div>
+  </section>
+</div>
+<dialog id="dlg"><form method="dialog">
+  <h2 style="margin-top:0" data-i18n="new">New contact</h2>
+  <div class="grid2">
+    <label><span class="req" data-i18n="first">First name</span><input required></label>
+    <label><span data-i18n="last">Last name</span><input></label>
+    <label><span data-i18n="company">Company</span><input></label>
+    <label><span data-i18n="job">Job title</span><input></label>
+  </div>
+  <div class="multi"><select><option>Mobile</option><option>Work</option><option>Home</option></select><input type="tel" dir="ltr" placeholder="+962…"></div>
+  <div class="multi"><select><option>Personal</option><option>Work</option></select><input type="email" placeholder="name@example.com"></div>
+  <label style="display:block;margin-top:12px"><span data-i18n="notes">Notes</span><textarea rows="3"></textarea></label>
+  <p class="muted" data-i18n="reqNote">* First name and at least one phone or email are required.</p>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" value="cancel" data-i18n="cancel">Cancel</button><button class="btn" data-i18n="save">Save</button></div>
+</form></dialog>
+<script>
+const ar={title:"جهات الاتصال",search:"ابحث بالاسم أو الهاتف أو البريد أو الشركة",new:"+ جهة اتصال جديدة",all:"كل جهات الاتصال",fav:"المفضلة",groups:"المجموعات",work:"العمل",family:"العائلة",friends:"الأصدقاء",mobile:"الجوال",workEmail:"بريد العمل",address:"العنوان",groupsL:"المجموعات",notes:"ملاحظات",first:"الاسم الأول",last:"اسم العائلة",company:"الشركة",job:"المسمى الوظيفي",reqNote:"* الاسم الأول وهاتف أو بريد واحد على الأقل مطلوبة.",cancel:"إلغاء",save:"حفظ"};
+const en={};document.querySelectorAll("[data-i18n]").forEach(e=>en[e.dataset.i18n]=e.textContent);en.search=document.querySelector(".search").placeholder;
+document.getElementById("lang").onclick=e=>{const toAr=document.documentElement.lang==="en",d=toAr?ar:en;
+ document.documentElement.lang=toAr?"ar":"en";document.documentElement.dir=toAr?"rtl":"ltr";e.target.textContent=toAr?"English":"العربية";
+ document.querySelectorAll("[data-i18n]").forEach(x=>{if(d[x.dataset.i18n])x.textContent=d[x.dataset.i18n]});document.querySelector(".search").placeholder=d.search;};
+document.getElementById("theme").onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==="dark"?"":"dark"};
+</script>
+</body></html>

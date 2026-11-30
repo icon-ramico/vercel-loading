@@ -1,0 +1,26 @@
+<!-- @dsCard height=300 -->
+<style>
+body{margin:0;background:var(--bg)}
+.wrap{position:relative;width:960px;height:300px;font-family:"IBM Plex Sans",system-ui,sans-serif}
+svg{position:absolute;left:480px;top:0}
+.p{fill:var(--primary)}.a{fill:var(--accent)}.s{fill:var(--surface)}.k{fill:var(--text)}
+.d1{fill:var(--avatar-1)}.d3{fill:var(--avatar-3)}.d8{fill:var(--avatar-8)}
+.t{position:absolute;left:40px;bottom:40px;max-width:420px}
+h1{margin:0;font-size:96px;line-height:.92;font-weight:600;color:var(--text)}
+p{margin:12px 0 0;font-size:14px;color:var(--text-muted)}
+</style>
+<div class="wrap">
+<svg width="480" height="300" viewBox="0 0 480 300">
+<!-- blocks: primary 224x300, accent 128x144, text 128x156, surface 128x144
+     arrangement: one tall slab with satellites, flush right edge
+     pattern: discs (radius-full) = initials avatars, the system's own motif; chosen because avatars are its signature shape
+     steps: 16/32 gaps, discs 48 and 32 from avatar sizes, radius-full -->
+<rect class="p" x="0" y="0" width="224" height="300"/>
+<rect class="a" x="224" y="0" width="128" height="144"/>
+<rect class="k" x="224" y="144" width="128" height="156"/>
+<rect class="s" x="352" y="0" width="128" height="300"/>
+<circle class="d1" cx="400" cy="56" r="24"/><circle class="d3" cx="400" cy="120" r="24"/><circle class="d8" cx="400" cy="184" r="24"/>
+<circle class="s" cx="64" cy="64" r="32"/><circle class="s" cx="160" cy="64" r="16"/><circle class="s" cx="64" cy="160" r="16"/>
+</svg>
+<div class="t"><h1>Contacts</h1><p>Every person, one calm place — in English and العربية.</p></div>
+</div>
