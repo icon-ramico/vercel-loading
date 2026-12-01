@@ -8,6 +8,15 @@ Guidance for Claude Code in this repository.
 - `/contacts` is the contacts manager: groups sidebar, A–Z list with search, detail card, add/edit/delete, favorites, English/Arabic (RTL), light/dark.
 - Avatars come from the contact's `gender`: `male` → `public/avatars/male.svg`, `female` → `public/avatars/female.svg`, `unspecified` → colored initials. Never guess gender from a name.
 
+## Project docs
+- [`docs/brief.md`](docs/brief.md): project goal (SENN stack + Vercel test), phases, status, next steps. Read first.
+- [`docs/decisions.md`](docs/decisions.md): summary of all decisions and open questions; full ADRs in `vault/Logs/Decisions/`.
+- Design assets as HTML (serve with `npx serve assets`):
+  - [`assets/index.html`](assets/index.html): contacts screen mockup
+  - [`assets/3d/phonebook-3d.html`](assets/3d/phonebook-3d.html): 3D phone book entry page
+  - [`assets/design-system/cover.html`](assets/design-system/cover.html): design-system cover
+- Update `docs/` when goals, status or a decision change.
+
 ## Commands
 ```
 npm install

@@ -10,6 +10,9 @@ All notable changes to the Contacts app. The format follows [Keep a Changelog 1.
 Sections: Added, Changed, Deprecated, Removed, Fixed, Security. Newest version first; dates are ISO 8601 (`YYYY-MM-DD`).
 
 ## [Unreleased]
+### Added
+- Project docs: `docs/brief.md` and `docs/decisions.md`, linked from `CLAUDE.md` with the HTML design assets.
+- First deployment to Vercel (`vercel-loading.vercel.app`); Turso database provisioned, not yet used.
 
 ## [0.1.0] - 2026-11-30
 ### Added

@@ -17,6 +17,8 @@ Close an entry by changing its status and linking the change in the [[Changelog]
 | ISS-005 | Delete uses the browser `confirm()` dialog | low | open | 2026-11-30 |
 | ISS-006 | Only one phone and one email can be edited in the form | low | open | 2026-11-30 |
 | ISS-007 | No vCard import or export | low | open | 2026-11-30 |
+| ISS-008 | `*.vercel.app` blocked by the internet provider | medium | open (workaround) | 2026-12-01 |
+| ISS-009 | Vercel Authentication protects every address | medium | open | 2026-12-01 |
 
 ## ISS-001
 Loader title overlaps the book in small windows. In windows about 800×600, the "Contacts" heading at the bottom sits on the lower part of the book. The original `assets/3d/phonebook-3d.html` does the same. Fix idea: move the camera back or the book up when the window is short.
@@ -38,3 +40,9 @@ Only one phone and one email can be edited in the form. The data model allows ma
 
 ## ISS-007
 No vCard import or export. See [[Contact data]].
+
+## ISS-008
+`*.vercel.app` is blocked by the internet provider ("connection reset" on desktop and on the phone's mobile data; `vercel.com` works). Workaround: Firefox built-in VPN or Cloudflare WARP. Fix for other visitors: a custom domain.
+
+## ISS-009
+Deployment Protection is `all_except_custom_domains`, so visitors must sign in to Vercel. Set to Standard Protection once the admin login exists: https://vercel.com/icon-2ee3/vercel-loading/settings/deployment-protection
